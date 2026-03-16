@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     smtp_from: str = "Workout Logger <noreply@workoutlogger.app>"
     app_url: str = "http://localhost:3000"
 
+    # Redis (for rate limiting - leave empty for in-memory)
+    redis_url: str = ""
+
     # App
     debug: bool = False
 

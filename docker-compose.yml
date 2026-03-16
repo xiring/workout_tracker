@@ -1,4 +1,15 @@
 services:
+  redis:
+    image: redis:7-alpine
+    container_name: workout_app_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
   mailhog:
     image: mailhog/mailhog:latest
     container_name: workout_app_mailhog
@@ -30,6 +41,7 @@ services:
     container_name: workout_app_backend
     environment:
       DATABASE_URL: postgresql://workout_user:workout_password@postgres:5432/workout_db
+      REDIS_URL: redis://redis:6379/0
       SMTP_HOST: mailhog
       SMTP_PORT: "1025"
       APP_URL: http://localhost:3000
@@ -39,6 +51,8 @@ services:
       - uploads_data:/app/uploads
     depends_on:
       postgres:
+        condition: service_healthy
+      redis:
         condition: service_healthy
       mailhog:
         condition: service_started

@@ -33,7 +33,7 @@ workout_app/
 make docker-up
 ```
 
-This starts PostgreSQL on port 5432 and Mailhog (email testing) on ports 1025 (SMTP) and 8025 (Web UI). View captured emails at http://localhost:8025.
+This starts PostgreSQL, Redis, Mailhog, and the backend. Redis is used for rate limiting. View captured emails at http://localhost:8025.
 
 ### 2. Backend setup
 
@@ -112,6 +112,7 @@ App runs at http://localhost:3000
 | `SMTP_HOST` | `localhost` | SMTP host (Mailhog: `localhost` or `mailhog` in Docker) |
 | `SMTP_PORT` | `1025` | SMTP port |
 | `APP_URL` | `http://localhost:3000` | App URL for verification/reset links |
+| `REDIS_URL` | `redis://localhost:6379/0` | Redis URL for rate limiting (optional) |
 | `DEBUG` | `false` | Enable debug mode |
 
 ### Frontend (`frontend/.env.local`)
