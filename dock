@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+usage() {
+  echo "Usage: ./dock <up|stop> [all|service_name]"
+  echo ""
+  echo "  ./dock up all           - Start all containers"
+  echo "  ./dock stop all         - Stop all containers"
+  echo "  ./dock up <service>     - Start a specific container"
+  echo "  ./dock stop <service>   - Stop a specific container"
+  echo ""
+  echo "Services: redis, mailhog, postgres, backend"
+  exit 1
+}
+
+case "${1:-}" in
+  up)
+    case "${2:-}" in
+      all)
+        docker compose up -d
+        ;;
+      redis|mailhog|postgres|backend)
+        docker compose up -d "$2"
+        ;;
+      *)
+        usage
+        ;;
+    esac
+    ;;
+  stop)
+    case "${2:-}" in
+      all)
+        docker compose down
+        ;;
+      redis|mailhog|postgres|backend)
+        docker compose stop "$2"
+        ;;
+      *)
+        usage
+        ;;
+    esac
+    ;;
+  *)
+    usage
+    ;;
+esac
